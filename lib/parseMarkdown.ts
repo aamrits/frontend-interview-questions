@@ -1,13 +1,18 @@
 import { unified } from "unified";
 import remarkParse from "remark-parse";
-import remarkStringify from "remark-stringify";
+import remarkGfm from "remark-gfm";
+import remarkRehype from "remark-rehype";
+import rehypeStringify from "rehype-stringify";
 import type { Heading, RootContent } from "mdast";
 
 export interface QuestionAnswer {
     id: string;
     question: string;
-    answer: string;
+    answerHtml: string;
 }
+
+const parseProcessor = unified().use(remarkParse).use(remarkGfm);
+const htmlProcessor = unified().use(remarkRehype).use(rehypeStringify);
 
 function headingText(heading: Heading, separator = ""): string {
     return heading.children
@@ -27,10 +32,7 @@ export async function parseMarkdownToQuestions(
     }
 
     const answersSection = markdown.slice(answersIndex);
-
-    const tree = unified()
-        .use(remarkParse)
-        .parse(answersSection);
+    const tree = parseProcessor.parse(answersSection);
 
     const result: QuestionAnswer[] = [];
 
@@ -43,32 +45,29 @@ export async function parseMarkdownToQuestions(
             return;
         }
 
-        const filteredNodes = currentNodes.filter(
-            (node) => {
-                if (node.type !== "html") {
-                    return true;
-                }
-
-                const html = node.value.toLowerCase();
-
-                return (
-                    !html.includes("back to top") &&
-                    !html.includes('href="#"')
-                );
+        const filteredNodes = currentNodes.filter((node) => {
+            if (node.type !== "html") {
+                return true;
             }
-        );
 
-        const answer = unified()
-            .use(remarkStringify)
-            .stringify({
-                type: "root",
-                children: filteredNodes,
-            });
+            const html = node.value.toLowerCase();
+
+            return (
+                !html.includes("back to top") &&
+                !html.includes('href="#"')
+            );
+        });
+
+        const hast = htmlProcessor.runSync({
+            type: "root",
+            children: filteredNodes,
+        });
+        const answerHtml = String(htmlProcessor.stringify(hast));
 
         result.push({
             id: currentId,
             question: currentQuestion,
-            answer,
+            answerHtml,
         });
     };
 
@@ -83,11 +82,8 @@ export async function parseMarkdownToQuestions(
             flush();
 
             insideQuestion = true;
-
             currentNodes = [];
-
             currentId = headingText(node).toLowerCase();
-
             currentQuestion = "";
 
             continue;
@@ -97,12 +93,8 @@ export async function parseMarkdownToQuestions(
             continue;
         }
 
-        if (
-            node.type === "heading" &&
-            node.depth === 3
-        ) {
+        if (node.type === "heading" && node.depth === 3) {
             currentQuestion = headingText(node);
-
             continue;
         }
 

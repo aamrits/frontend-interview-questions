@@ -9,7 +9,7 @@ import {
     CardDescription,
 } from "@/components/ui/card";
 import { ParticlesBackground } from "@/components/ParticlesBackground"
-import { Highlighter } from "@/components/ui/highlighter"
+import { DesktopHighlighter } from "@/components/DesktopHighlighter"
 import { AuroraText } from "@/components/ui/aurora-text"
 import { ArrowUpRightIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -40,13 +40,13 @@ export default function DesktopScreen() {
                 <div className="text-center">
                     <h1 className="leading-relaxed text-xl">
                         A{" "}
-                        <Highlighter action="underline" color="#FF9800">
+                        <DesktopHighlighter action="underline" color="#FF9800">
                             curated list
-                        </Highlighter>{" "}
+                        </DesktopHighlighter>{" "}
                         of {" "}{" "}
-                        <Highlighter action="highlight" color="#87CEFA">
+                        <DesktopHighlighter action="highlight" color="#87CEFA">
                             frontend
-                        </Highlighter>{" "}
+                        </DesktopHighlighter>{" "}
                         interview questions {" "}
                     </h1>
                 </div>

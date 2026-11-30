@@ -31,6 +31,7 @@ export default function QuestionNavigation({
                             onSelect(q.id);
                         }}
                         onPointerEnter={() => prefetchAnswer(q.src)}
+                        onTouchStart={() => prefetchAnswer(q.src)}
                         onFocus={() => prefetchAnswer(q.src)}
                         className="rounded-md px-1 py-1 text-left hover:bg-muted hover:text-primary"
                     >

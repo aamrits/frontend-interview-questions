@@ -1,5 +1,4 @@
-import { SiReact, SiCss } from "react-icons/si";
-import { FaNodeJs, FaHtml5 } from "react-icons/fa";
+import { ReactIcon, JsIcon, Html5Icon, CssIcon } from "@/components/icons/TechIcons";
 
 export const technologies = [
     {
@@ -10,7 +9,7 @@ export const technologies = [
         href: "/react-concepts",
         shortDescription: "Concepts, Hooks, Rendering",
         longDescription: "Master React fundamentals, hooks, rendering, state management and performance.",
-        icon: SiReact,
+        icon: ReactIcon,
         cardBgClass: "bg-cyan-50",
         iconClass: "text-cyan-500",
         heroGradient: "bg-gradient-to-br from-cyan-400 via-sky-500 to-blue-600",
@@ -23,7 +22,7 @@ export const technologies = [
         href: "/js-concepts",
         shortDescription: "Closures, Event Loop, Promises, ES6+",
         longDescription: "Master closures, promises, event loop and modern JavaScript.",
-        icon: FaNodeJs,
+        icon: JsIcon,
         cardBgClass: "bg-yellow-50",
         iconClass: "text-yellow-500",
         heroGradient: "bg-gradient-to-br from-yellow-500 via-amber-500 to-orange-600",
@@ -36,7 +35,7 @@ export const technologies = [
         href: "/html-questions",
         shortDescription: "DOM, Storage, Browser Rendering",
         longDescription: "Learn semantic HTML, forms, accessibility and browser fundamentals.",
-        icon: FaHtml5,
+        icon: Html5Icon,
         cardBgClass: "bg-orange-50",
         iconClass: "text-orange-500",
         heroGradient: "bg-gradient-to-br from-orange-500 via-orange-600 to-red-600",
@@ -49,7 +48,7 @@ export const technologies = [
         href: "/css-questions",
         shortDescription: "Flexbox, Grid, Positioning",
         longDescription: "Master Flexbox, Grid, positioning and responsive design.",
-        icon: SiCss,
+        icon: CssIcon,
         cardBgClass: "bg-violet-50",
         iconClass: "text-violet-500",
         heroGradient: "bg-gradient-to-br from-violet-400 via-purple-500 to-blue-600",

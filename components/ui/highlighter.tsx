@@ -1,8 +1,7 @@
 "use client"
 
-import { useLayoutEffect, useRef } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import type React from "react"
-import { useInView } from "motion/react"
 import { annotate } from "rough-notation"
 import { type RoughAnnotation } from "rough-notation/lib/model"
 
@@ -39,11 +38,26 @@ export function Highlighter({
   isView = false,
 }: HighlighterProps) {
   const elementRef = useRef<HTMLSpanElement>(null)
+  const [isInView, setIsInView] = useState(!isView)
 
-  const isInView = useInView(elementRef, {
-    once: true,
-    margin: "-10%",
-  })
+  useEffect(() => {
+    if (!isView || isInView) return
+    const element = elementRef.current
+    if (!element) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setIsInView(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: "-10%" }
+    )
+
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [isView, isInView])
 
   // If isView is false, always show. If isView is true, wait for inView
   const shouldShow = !isView || isInView
@@ -74,7 +88,6 @@ export function Highlighter({
       })
 
       resizeObserver.observe(element)
-      resizeObserver.observe(document.body)
     }
 
     return () => {

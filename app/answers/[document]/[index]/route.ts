@@ -1,5 +1,4 @@
 import { getQuestions } from "@/lib/questions";
-import { renderMarkdownToHtml } from "@/lib/renderMarkdown";
 import { technologies } from "@/lib/navigation";
 
 export const dynamic = "force-static";
@@ -32,7 +31,10 @@ export async function GET(_request: Request, { params }: Context) {
         return new Response("Not found", { status: 404 });
     }
 
-    return new Response(await renderMarkdownToHtml(question.answer), {
-        headers: { "Content-Type": "text/html; charset=utf-8" },
+    return new Response(question.answerHtml, {
+        headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=31536000, immutable",
+        },
     });
 }

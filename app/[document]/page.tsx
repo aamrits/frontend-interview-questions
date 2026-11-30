@@ -97,6 +97,7 @@ export default async function Page({
 
             {/* Questions */}
             <QuestionViewer
+                document={document}
                 questions={questions.map(({ id, question }, index) => ({
                     id,
                     question,
