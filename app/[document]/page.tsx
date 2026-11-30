@@ -1,10 +1,8 @@
-import fs from "fs/promises";
-import path from "path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import QuestionViewer from "@/components/QuestionViewer";
 import { ModeToggle } from "@/components/ModeToggle";
-import { parseMarkdownToQuestions } from "@/lib/parseMarkdown";
+import { getQuestions } from "@/lib/questions";
 import { technologies } from "@/lib/navigation";
 import { House } from 'lucide-react';
 
@@ -12,7 +10,12 @@ interface Props {
     params: Promise<{
         document: string;
     }>;
-    openItem: string;
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return technologies.map((item) => ({ document: item.slug }));
 }
 
 export default async function Page({
@@ -28,21 +31,7 @@ export default async function Page({
         notFound();
     }
 
-    const filePath = path.join(
-        process.cwd(),
-        "content",
-        `${document}.md`
-    );
-
-    let markdown = "";
-
-    try {
-        markdown = await fs.readFile(filePath, "utf8");
-    } catch {
-        notFound();
-    }
-
-    const questions = await parseMarkdownToQuestions(markdown);
+    const questions = await getQuestions(document);
 
     const currentTechnology = technologies.find(
         (item) => item.slug === document
@@ -108,7 +97,11 @@ export default async function Page({
 
             {/* Questions */}
             <QuestionViewer
-                questions={questions}
+                questions={questions.map(({ id, question }, index) => ({
+                    id,
+                    question,
+                    src: `/answers/${document}/${index}`,
+                }))}
             />
         </div>
     );

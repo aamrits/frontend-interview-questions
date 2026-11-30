@@ -1,8 +1,11 @@
 "use client";
 
+import { prefetchAnswer } from "@/lib/answerCache";
+
 interface Question {
     id: string;
     question: string;
+    src: string;
 }
 
 interface Props {
@@ -27,6 +30,8 @@ export default function QuestionNavigation({
                         onClick={() => {
                             onSelect(q.id);
                         }}
+                        onPointerEnter={() => prefetchAnswer(q.src)}
+                        onFocus={() => prefetchAnswer(q.src)}
                         className="rounded-md px-1 py-1 text-left hover:bg-muted hover:text-primary"
                     >
                         {q.question}

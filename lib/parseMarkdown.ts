@@ -1,12 +1,21 @@
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
+import type { Heading, RootContent } from "mdast";
 
 export interface QuestionAnswer {
     id: string;
     question: string;
     answer: string;
 }
+
+function headingText(heading: Heading, separator = ""): string {
+    return heading.children
+        .map((c) => ("value" in c ? c.value : ""))
+        .join(separator);
+}
+
+const QUESTION_ID = /^q\d+$/i;
 
 export async function parseMarkdownToQuestions(
     markdown: string
@@ -27,7 +36,7 @@ export async function parseMarkdownToQuestions(
 
     let currentId = "";
     let currentQuestion = "";
-    let currentNodes: any[] = [];
+    let currentNodes: RootContent[] = [];
 
     const flush = () => {
         if (!currentId || !currentQuestion) {
@@ -35,7 +44,7 @@ export async function parseMarkdownToQuestions(
         }
 
         const filteredNodes = currentNodes.filter(
-            (node: any) => {
+            (node) => {
                 if (node.type !== "html") {
                     return true;
                 }
@@ -63,14 +72,13 @@ export async function parseMarkdownToQuestions(
         });
     };
 
-    const children = tree.children;
-
     let insideQuestion = false;
 
-    for (const node of children) {
+    for (const node of tree.children) {
         if (
             node.type === "heading" &&
-            node.depth === 4
+            node.depth === 4 &&
+            QUESTION_ID.test(headingText(node).trim())
         ) {
             flush();
 
@@ -78,10 +86,7 @@ export async function parseMarkdownToQuestions(
 
             currentNodes = [];
 
-            currentId = node.children
-                .map((c: any) => c.value || "")
-                .join("")
-                .toLowerCase();
+            currentId = headingText(node).toLowerCase();
 
             currentQuestion = "";
 
@@ -96,9 +101,7 @@ export async function parseMarkdownToQuestions(
             node.type === "heading" &&
             node.depth === 3
         ) {
-            currentQuestion = node.children
-                .map((c: any) => c.value || "")
-                .join("");
+            currentQuestion = headingText(node);
 
             continue;
         }

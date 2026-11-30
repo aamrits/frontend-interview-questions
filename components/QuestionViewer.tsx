@@ -9,7 +9,7 @@ interface Props {
     questions: Array<{
         id: string;
         question: string;
-        answer: string;
+        src: string;
     }>
 }
 

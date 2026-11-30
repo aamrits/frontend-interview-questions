@@ -1,7 +1,3 @@
-"use client"
-
-import { useMemo } from "react"
-import { useTheme } from "next-themes"
 import Link from "next/link"
 import { ModeToggle } from "@/components/ModeToggle"
 import { OrbitingCirclesComponent } from "@/components/OrbitingCirclesComponent"
@@ -12,7 +8,7 @@ import {
     CardTitle,
     CardDescription,
 } from "@/components/ui/card";
-import { Particles } from "@/components/ui/particles"
+import { ParticlesBackground } from "@/components/ParticlesBackground"
 import { Highlighter } from "@/components/ui/highlighter"
 import { AuroraText } from "@/components/ui/aurora-text"
 import { ArrowUpRightIcon } from "lucide-react"
@@ -20,23 +16,10 @@ import { Button } from "@/components/ui/button"
 import { technologies } from "@/lib/navigation";
 
 export default function DesktopScreen() {
-    const { resolvedTheme } = useTheme()
-
-    const color = useMemo(
-        () => (resolvedTheme === "dark" ? "#ffffff" : "#000000"),
-        [resolvedTheme]
-    );
-
     return (
         <div className="relative">
             {/* Particles Background */}
-            <Particles
-                className="absolute inset-0 z-0"
-                quantity={300}
-                ease={80}
-                color={color}
-                refresh
-            />
+            <ParticlesBackground />
 
             {/* Top Navigation */}
             <header className="border-b z-10">

@@ -1,5 +1,3 @@
-"use client"
-
 import DesktopScreen from "@/components/DesktopScreen"
 import MobileScreen from "@/components/MobileScreen"
 

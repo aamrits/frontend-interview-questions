@@ -1,6 +1,7 @@
 "use client";
 
-import MarkdownRenderer from "./MarkdownRenderer";
+import AnswerContent from "./AnswerContent";
+import { prefetchAnswer } from "@/lib/answerCache";
 
 import {
     Accordion as ShadcnAccordion,
@@ -12,7 +13,7 @@ import {
 interface Item {
     id: string;
     question: string;
-    answer: string;
+    src: string;
 }
 
 interface Props {
@@ -40,14 +41,16 @@ export default function Accordion({
                     id={item.id}
                     className="border-b px-4 last:border-b-0 mb-2"
                 >
-                    <AccordionTrigger className="text-lg">
+                    <AccordionTrigger
+                        className="text-lg"
+                        onPointerEnter={() => prefetchAnswer(item.src)}
+                        onFocus={() => prefetchAnswer(item.src)}
+                    >
                         {item.question}
                     </AccordionTrigger>
 
                     <AccordionContent>
-                        <MarkdownRenderer
-                            content={item.answer}
-                        />
+                        <AnswerContent src={item.src} />
                     </AccordionContent>
                 </AccordionItem>
             ))}
