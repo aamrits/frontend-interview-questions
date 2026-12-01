@@ -20,18 +20,18 @@ function headingText(heading: Heading, separator = ""): string {
         .join(separator);
 }
 
-const QUESTION_ID = /^q\d+$/i;
+const QUESTION_ID = /^q[a-z]*\d+$/i;
 
 export async function parseMarkdownToQuestions(
     markdown: string
 ): Promise<QuestionAnswer[]> {
-    const answersIndex = markdown.indexOf("## Answers");
+    const answersMatch = /^#{1,2}\s+Answers\b/m.exec(markdown);
 
-    if (answersIndex === -1) {
+    if (!answersMatch) {
         return [];
     }
 
-    const answersSection = markdown.slice(answersIndex);
+    const answersSection = markdown.slice(answersMatch.index);
     const tree = parseProcessor.parse(answersSection);
 
     const result: QuestionAnswer[] = [];
