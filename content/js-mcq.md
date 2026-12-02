@@ -55,6 +55,11 @@ Output: arr[] = [-12, -13, -5, -7, -3, -6, 11, 6, 5]
 Input: arr[] = [0, 2, 1, 2, 0]
 Output: arr[] = [0, 0, 1, 2, 2]
 ```
+- [Write a function for mergeSort.](#QA24)
+- [Write a function for bubbleSort.](#QA25)
+- [Write a function for insertionSort.](#QA26)
+- [Write a function for selectionSort.](#QA27)
+- [Write a function for quickSort.](#QA28)
 
 ## Strings
 - [Given a string, reverse each word in the sentence. Example "emocleW ot aidnI". Return as "Welcome to India"](#QB1)
@@ -86,7 +91,7 @@ Input: string = 'supriya is a masooooom good girl'
 Output: 'masooooom'
 ```
 - [Find vowels and its count in a given string](#QB9)
-- [Find character occurance fro the string](#QB10)
+- [Find character occurance for the string](#QB10)
 - [Check ending of the string with given character/s (using inbuilt function, not using inbuilt function).](#QB11)
 - [Remove duplicate characters of a string.](#QB12)
 
@@ -123,28 +128,19 @@ setTimeout(() => console.log('two'));
 console.log('three');0
 ```
 
-## Sorting
-- [Write a function for mergeSort.](#QF1)
-- [Write a function for bubbleSort.](#QF2)
-- [Write a function for insertionSort.](#QF3)
-- [Write a function for selectionSort.](#QF4)
-- [Write a function for quickSort.](#QF5)
-
 ## Miscellaneous
-- [Function to check if a string is a palindrome.](#QG1)
-- [Function to check if number is prime.](#QG2)
-- [Function to find factorial.](#QG3)
-- [Function to convert decimal to hexadecimal.](#QG4)
-- [Find the sum of the perimeters of a matrix.](#QG5)
-- [Currying with example.](#QG6)
+- [Function to check if number is prime.](#QF1)
+- [Function to convert decimal to hexadecimal.](#QF2)
+- [Find the sum of the perimeters of a matrix.](#QF3)
+- [Currying with example.](#QF4)
 ```
 f(1)(2)(3); // 9
 f(2)(2)(1); // 4
 f(2, 2, 1); // 4
 f(); // 0
 ```
-- [Construct a Pyramid of numbers.](#QG7)
-- [Reconstruct an Object (flatten nested child keys onto parent).](#QG8)
+- [Construct a Pyramid of numbers.](#QF5)
+- [Reconstruct an Object (flatten nested child keys onto parent).](#QF6)
 
 # Answers
 #### QA1 
@@ -330,197 +326,6 @@ console.log(quickSort(numbers)); // [2, 3, 5, 6, 7, 9]
 
 **[⬆](#Questions)**
 ---
-#### QB1
-### ✍Given a string, reverse each word in the sentence. Example ""emocleW ot aidnI". Return as "Welcome to India".
-```js
-let str = "emocleW ot aidnI";
-
-let arr = str.split(' ');
-
-let result = arr.map((item) => {
-	return item.split('').reverse().join('');
-});
-
-console.log(result.join(' ')); // "Welcome to India"
-```
-
-**[⬆](#Questions)**
----
-#### QB2
-### ✍Given two strings, return true if they are anagrams of one another. 
-```js
-let strA = "monk";
-let strB = "kmon";
-
-function checkString(str) {
-	return str.replace(/[^\w]/g).toLowerCase().split('').sort().join();
-}
-
-function isAnagram(strA, strB) {
-	return checkString(strA) === checkString(strB);
-}
-
-console.log(isAnagram(strA, strB)); // true
-```
-
-**[⬆](#Questions)**
----
-#### QB3
-### ✍Find a maximum consecutive repeating char in a given string.
-```js
-/* Find occurance of each letter */
-let str = "emocleW ot aidnI";
-
-let replacedStr = str.replaceAll(' ', '');
-
-// Method 1 - Using for loop
-/* const resultObj = {};
-let char, count;
-
-for(let i = 0; i < replacedStr.length; i++) {
-  char = replacedStr.charAt(i);
-
-  resultObj[char] = count ? count + 1 : 1; 
-} */
-
-// Method 2 - Using reduce()
-let result = [...replacedStr].reduce((total, curr) => {
-	total[curr] = total[curr] ? total[curr] + 1 : 1;
-    return total;
-}, {});
-
-console.log(result);
-// {
-//   a: 1,
-//   c: 1,
-//   d: 1,
-//   e: 2,
-//   i: 1,
-//   I: 1,
-//   l: 1,
-//   m: 1,
-//   n: 1,
-//   o: 2,
-//   t: 1,
-//   W: 1
-// }
-```
-**[⬆](#Questions)**
----
-#### QB4
-### ✍Remove duplicate characters from a string
-
-**[⬆](#Questions)**
----
-#### QB5
-### ✍String reverse without reversing of individual words (using inbuilt function, not using inbuilt function)
-
-**[⬆](#Questions)**
----
-#### QB6
-### ✍Check anagram
-
-**[⬆](#Questions)**
----
-#### QB7
-### ✍Check palindrome (using inbuilt function, not using inbuilt function).
-
-**[⬆](#Questions)**
----
-#### QB8
-### ✍Find the longest word from the string using for-of loop
-
-**[⬆](#Questions)**
----
-#### QB9
-### ✍Find vowels and its count in a given string
-
-**[⬆](#Questions)**
----
-#### QB10
-### ✍Check ending of the string with given character/s (using inbuilt function, not using inbuilt function).
-
-**[⬆](#Questions)**
----
-#### QC1
-### ✍Check if a given object is empty or not.
-
-**[⬆](#Questions)**
----
-#### QC2
-### ✍Reverse key-values of an Object
-```
-Input: 
-{
-    'John': '29',
-    'Kay': '34',
-    'Pearson': '46',
-    'Menon': '64'
-}
-Output: 
-{
-    '29': 'John',
-    '34': 'Kay',
-    '46': 'Pearson',
-    '64': 'Menon'
-}
-```
-```js
-const inputObject = {
-  John: '29',
-  Kay: '34',
-  Pearson: '46',
-  Menon: '64',
-};
-
-function reverseObjectValues() {
-  let result = {};
-
-  Object.keys(inputObject).map((item) => {
-    result[inputObject[item]] = item;
-  });
-
-  return result;
-}
-
-console.log(reverseObjectValues());
-// {29: "John", 34: "Kay", 46: "Pearson", 64: "Menon"}
-```
-
-**[⬆](#Questions)**
----
-#### QD1
-### ✍Write a function for factorial program.
-```js
-let factorial = function(n) {
-    if(n <= 0) {
-        return 1;
-    } else {
-        return n * factorial(n-1);
-    }
-}
-var result = factorial(6);
-console.log(result);
-```
-
-**[⬆](#Questions)**
----
-#### QE1
-### ✍Output of the following.
-```js
-console.log('one');
-setTimeout(() => console.log('two'));
-console.log('three');0
-
-// RESULT: 
-// one
-// three
-// two
-```
-**[⬆](#Questions)**
----
-
----
 #### QA20
 ### ✍Reverse an array.
 ```js
@@ -686,33 +491,7 @@ console.log('Result Array: \n', sortArray(array));
 
 **[⬆](#Questions)**
 ---
-#### QB12
-### ✍Remove duplicate characters of a string.
-```js
-/**
- * @param {String}
- * @return {String}
- * function to remove duplicate characters of a string
- */
-
-function removeDuplicateChars(str) {
-  let res = new Array();
-
-  for (let i = 0; i < str.length; i++) {
-    if (res.indexOf(str[i]) < 0) {
-      res = res + str[i];
-    }
-  }
-
-  return res;
-}
-
-console.log(removeDuplicateChars("enterString")); // entrSig
-```
-
-**[⬆](#Questions)**
----
-#### QF1
+#### QA24
 ### ✍Write a function for mergeSort.
 ```js
 /**
@@ -773,7 +552,7 @@ console.log('Sorted Array: ', resultArray);
 
 **[⬆](#Questions)**
 ---
-#### QF2
+#### QA25
 ### ✍Write a function for bubbleSort.
 ```js
 /**
@@ -811,7 +590,7 @@ console.log('Sorted Array: ', resultArray);
 
 **[⬆](#Questions)**
 ---
-#### QF3
+#### QA26
 ### ✍Write a function for insertionSort.
 ```js
 /**
@@ -849,7 +628,7 @@ console.log('Sorted Array: ', resultArray);
 
 **[⬆](#Questions)**
 ---
-#### QF4
+#### QA27
 ### ✍Write a function for selectionSort.
 ```js
 /**
@@ -891,7 +670,7 @@ console.log('Sorted Array: ', resultArray);
 
 **[⬆](#Questions)**
 ---
-#### QF5
+#### QA28
 ### ✍Write a function for quickSort.
 ```js
 /**
@@ -931,8 +710,100 @@ console.log('Sorted Array: ', resultArray);
 
 **[⬆](#Questions)**
 ---
-#### QG1
-### ✍Function to check if a string is a palindrome.
+#### QB1
+### ✍Given a string, reverse each word in the sentence. Example ""emocleW ot aidnI". Return as "Welcome to India".
+```js
+let str = "emocleW ot aidnI";
+
+let arr = str.split(' ');
+
+let result = arr.map((item) => {
+	return item.split('').reverse().join('');
+});
+
+console.log(result.join(' ')); // "Welcome to India"
+```
+
+**[⬆](#Questions)**
+---
+#### QB2
+### ✍Given two strings, return true if they are anagrams of one another. 
+```js
+let strA = "monk";
+let strB = "kmon";
+
+function checkString(str) {
+	return str.replace(/[^\w]/g).toLowerCase().split('').sort().join();
+}
+
+function isAnagram(strA, strB) {
+	return checkString(strA) === checkString(strB);
+}
+
+console.log(isAnagram(strA, strB)); // true
+```
+
+**[⬆](#Questions)**
+---
+#### QB3
+### ✍Find a maximum consecutive repeating char in a given string.
+```js
+/* Find occurance of each letter */
+let str = "emocleW ot aidnI";
+
+let replacedStr = str.replaceAll(' ', '');
+
+// Method 1 - Using for loop
+/* const resultObj = {};
+let char, count;
+
+for(let i = 0; i < replacedStr.length; i++) {
+  char = replacedStr.charAt(i);
+
+  resultObj[char] = count ? count + 1 : 1; 
+} */
+
+// Method 2 - Using reduce()
+let result = [...replacedStr].reduce((total, curr) => {
+	total[curr] = total[curr] ? total[curr] + 1 : 1;
+    return total;
+}, {});
+
+console.log(result);
+// {
+//   a: 1,
+//   c: 1,
+//   d: 1,
+//   e: 2,
+//   i: 1,
+//   I: 1,
+//   l: 1,
+//   m: 1,
+//   n: 1,
+//   o: 2,
+//   t: 1,
+//   W: 1
+// }
+```
+**[⬆](#Questions)**
+---
+#### QB4
+### ✍Remove duplicate characters from a string
+
+**[⬆](#Questions)**
+---
+#### QB5
+### ✍String reverse without reversing of individual words (using inbuilt function, not using inbuilt function)
+
+**[⬆](#Questions)**
+---
+#### QB6
+### ✍Check anagram
+
+**[⬆](#Questions)**
+---
+#### QB7
+### ✍Check palindrome (using inbuilt function, not using inbuilt function).
 ```js
 /**
  * @param {String}
@@ -964,7 +835,136 @@ checkPalindrome('"7,10,7,8,9"'); // "7,10,7,8,9" is not a Palindrome
 
 **[⬆](#Questions)**
 ---
-#### QG2
+#### QB8
+### ✍Find the longest word from the string using for-of loop
+
+**[⬆](#Questions)**
+---
+#### QB9
+### ✍Find vowels and its count in a given string
+
+**[⬆](#Questions)**
+---
+#### QB10
+### ✍Find character occurance fro the string
+
+**[⬆](#Questions)**
+---
+#### QB11
+### ✍Check ending of the string with given character/s (using inbuilt function, not using inbuilt function).
+
+**[⬆](#Questions)**
+---
+#### QB12
+### ✍Remove duplicate characters of a string.
+```js
+/**
+ * @param {String}
+ * @return {String}
+ * function to remove duplicate characters of a string
+ */
+
+function removeDuplicateChars(str) {
+  let res = new Array();
+
+  for (let i = 0; i < str.length; i++) {
+    if (res.indexOf(str[i]) < 0) {
+      res = res + str[i];
+    }
+  }
+
+  return res;
+}
+
+console.log(removeDuplicateChars("enterString")); // entrSig
+```
+
+**[⬆](#Questions)**
+---
+#### QC1
+### ✍Check if a given object is empty or not.
+
+**[⬆](#Questions)**
+---
+#### QC2
+### ✍Reverse key-values of an Object
+```
+Input: 
+{
+    'John': '29',
+    'Kay': '34',
+    'Pearson': '46',
+    'Menon': '64'
+}
+Output: 
+{
+    '29': 'John',
+    '34': 'Kay',
+    '46': 'Pearson',
+    '64': 'Menon'
+}
+```
+```js
+const inputObject = {
+  John: '29',
+  Kay: '34',
+  Pearson: '46',
+  Menon: '64',
+};
+
+function reverseObjectValues() {
+  let result = {};
+
+  Object.keys(inputObject).map((item) => {
+    result[inputObject[item]] = item;
+  });
+
+  return result;
+}
+
+console.log(reverseObjectValues());
+// {29: "John", 34: "Kay", 46: "Pearson", 64: "Menon"}
+```
+
+**[⬆](#Questions)**
+---
+#### QD1
+### ✍Write a function for factorial program.
+```js
+/**
+ * @param {Number}
+ * @return {Number}
+ * function to find factorial
+ */
+
+function factorial(number) {
+  if (number <= 1) {
+    return 1;
+  }
+  return number * factorial(number - 1);
+}
+
+console.log(factorial(5)); // 120
+```
+
+**[⬆](#Questions)**
+---
+#### QE1
+### ✍Output of the following.
+```js
+console.log('one');
+setTimeout(() => console.log('two'));
+console.log('three');0
+
+// RESULT: 
+// one
+// three
+// two
+```
+
+**[⬆](#Questions)**
+---
+#### QF1
 ### ✍Function to check if number is prime.
 ```js
 /**
@@ -993,28 +993,7 @@ console.log(findPrime(37)); // true
 
 **[⬆](#Questions)**
 ---
-#### QG3
-### ✍Function to find factorial.
-```js
-/**
- * @param {Number}
- * @return {Number}
- * function to find factorial
- */
-
-function factorial(number) {
-  if (number <= 1) {
-    return 1;
-  }
-  return number * factorial(number - 1);
-}
-
-console.log(factorial(5)); // 120
-```
-
-**[⬆](#Questions)**
----
-#### QG4
+#### QF2
 ### ✍Function to convert decimal to hexadecimal.
 ```js
 /**
@@ -1050,7 +1029,7 @@ console.log(convertDecToHex(33)); // 21
 
 **[⬆](#Questions)**
 ---
-#### QG5
+#### QF3
 ### ✍Find the sum of the perimeters of a matrix.
 ```js
 /**
@@ -1099,7 +1078,7 @@ console.log('sum of the matrix: ' + sum); // sum of the matrix: 16
 
 **[⬆](#Questions)**
 ---
-#### QG6
+#### QF4
 ### ✍Currying with example.
 ```js
 /**
@@ -1139,7 +1118,7 @@ console.log(result()); // 0
 
 **[⬆](#Questions)**
 ---
-#### QG7
+#### QF5
 ### ✍Construct a Pyramid of numbers.
 ```html
 <div id="result"></div>
@@ -1184,7 +1163,7 @@ document.getElementById('result').innerHTML = text;
 
 **[⬆](#Questions)**
 ---
-#### QG8
+#### QF6
 ### ✍Reconstruct an Object (flatten nested child keys onto parent).
 ```js
 /**
