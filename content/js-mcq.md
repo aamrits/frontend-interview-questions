@@ -144,7 +144,7 @@ f(); // 0
 
 # Answers
 #### QA1 
-### ✍Write a function to remove duplicates in an array, sort it in the descending order.
+### QA1. Write a function to remove duplicates in an array, sort it in the descending order.
 ```js
 function removeDuplicates(arr) {
   let output = [];
@@ -164,7 +164,7 @@ console.log(removeDuplicates(arr).sort((a, b) => b - a)); // [5, 2, 7, 8, 4]
 **[⬆](#Questions)**
 ---
 #### QA2
-### ✍How to empty an array.
+### QA2. How to empty an array.
 ```js
 const arr = [5, 2, 7, 5, 8, 4, 7, 3];
 
@@ -178,7 +178,7 @@ console.log(arr) // []
 **[⬆](#Questions)**
 ---
 #### QA3
-### ✍Remove duplicate values from an array (using filter, using Set Object).
+### QA3. Remove duplicate values from an array (using filter, using Set Object).
 ```js
 function removeDuplicatesWithFilter(arr) {
   let output = arr.filter((item, index) => {
@@ -201,7 +201,7 @@ console.log(removeDuplicates(arr)); // [5, 2, 7, 8, 4]
 **[⬆](#Questions)**
 ---
 #### QA4
-### ✍Shuffle elements in an array.
+### QA4. Shuffle elements in an array.
 ```js
 function shuffleArray(arr) {
   // Durstenfeld shuffle algorithm
@@ -223,7 +223,7 @@ console.log(shuffleArray(arr)); // [8, 2, 5, 7, 4]
 **[⬆](#Questions)**
 ---
 #### QA5
-### ✍Find average of an array.
+### QA5. Find average of an array.
 ```js
 const numbers = [1, 2, 3, 4, 5];
 
@@ -237,7 +237,7 @@ console.log(getAverage(numbers)); // 3
 **[⬆](#Questions)**
 ---
 #### QA6
-### ✍Use javascript function to perform a quick sort.
+### QA6. Use javascript function to perform a quick sort.
 ```js
 function quickSort(arr) {
     if (arr.length <= 1) return arr;
@@ -262,72 +262,72 @@ console.log(quickSort(numbers)); // [2, 3, 5, 6, 7, 9]
 **[⬆](#Questions)**
 ---
 #### QA7
-### ✍Flatten the array using ES6 functions and find unique numbers.
+### QA7. Flatten the array using ES6 functions and find unique numbers.
 
 **[⬆](#Questions)**
 ---
 #### QA8
-### ✍Find longest common string from array of strings
+### QA8. Find longest common string from array of strings
 
 **[⬆](#Questions)**
 ---
 #### QA9
-### ✍Unique values only from 2 arrays
+### QA9. Unique values only from 2 arrays
 
 **[⬆](#Questions)**
 ---
 #### QA10
-### ✍Find the first pair whose sum is 0
+### QA10. Find the first pair whose sum is 0
 
 **[⬆](#Questions)**
 ---
 #### QA11
-### ✍Find fibonacci series
+### QA11. Find fibonacci series
 
 **[⬆](#Questions)**
 ---
 #### QA12
-### ✍Find missing number in an array
+### QA12. Find missing number in an array
 
 **[⬆](#Questions)**
 ---
 #### QA13
-### ✍Find unique numbers from 2 arrays and keep it in one array
+### QA13. Find unique numbers from 2 arrays and keep it in one array
 
 **[⬆](#Questions)**
 ---
 #### QA14
-### ✍Write a program that prints the numbers from 1 to 100. But for multiples of three, print "Fizz" instead of the number, and for the multiples of five, print "Buzz". For numbers which are multiples of both three and five, print "FizzBuzz"
+### QA14. Write a program that prints the numbers from 1 to 100. But for multiples of three, print "Fizz" instead of the number, and for the multiples of five, print "Buzz". For numbers which are multiples of both three and five, print "FizzBuzz"
 
 **[⬆](#Questions)**
 ---
 #### QA15
-### ✍Uppercase of each first letter of a words
+### QA15. Uppercase of each first letter of a words
 
 **[⬆](#Questions)**
 ---
 #### QA16
-### ✍Find the largest elements fro the 2 diensional array
+### QA16. Find the largest elements fro the 2 diensional array
 
 **[⬆](#Questions)**
 ---
 #### QA17
-### ✍Converting one dimensional array into n dimensional array using splice
+### QA17. Converting one dimensional array into n dimensional array using splice
 
 **[⬆](#Questions)**
 ---
 #### QA18
-### ✍Find only truthy values.
+### QA18. Find only truthy values.
 
 **[⬆](#Questions)**
 ---
 #### QA19
-### ✍Checking all letters of second words should present in first word, in the same order using include function.
+### QA19. Checking all letters of second words should present in first word, in the same order using include function.
 
 **[⬆](#Questions)**
 ---
 #### QA20
-### ✍Reverse an array.
+### QA20. Reverse an array.
 ```js
 /**
  * @param {Array}
@@ -359,7 +359,7 @@ console.log('Reversed Array: \n', reverseArray(array));
 **[⬆](#Questions)**
 ---
 #### QA21
-### ✍Find the maximum and minimum element in an array.
+### QA21. Find the maximum and minimum element in an array.
 ```js
 /**
  * @param {Array}
@@ -407,7 +407,7 @@ console.log(`Minimum and maximum element in the array are ${findMinMax(array).mi
 **[⬆](#Questions)**
 ---
 #### QA22
-### ✍Move all negative numbers to beginning and positive to end.
+### QA22. Move all negative numbers to beginning and positive to end.
 ```js
 /**
  * @param {Array}
@@ -445,7 +445,7 @@ console.log('Result Array: \n', moveNegative(array));
 **[⬆](#Questions)**
 ---
 #### QA23
-### ✍Sort an array of 0s, 1s and 2s.
+### QA23. Sort an array of 0s, 1s and 2s.
 ```js
 /**
  * @param {Array}
@@ -492,7 +492,7 @@ console.log('Result Array: \n', sortArray(array));
 **[⬆](#Questions)**
 ---
 #### QA24
-### ✍Write a function for mergeSort.
+### QA24. Write a function for mergeSort.
 ```js
 /**
  * @param {Array}
@@ -553,7 +553,7 @@ console.log('Sorted Array: ', resultArray);
 **[⬆](#Questions)**
 ---
 #### QA25
-### ✍Write a function for bubbleSort.
+### QA25. Write a function for bubbleSort.
 ```js
 /**
  * @param {Array}
@@ -591,7 +591,7 @@ console.log('Sorted Array: ', resultArray);
 **[⬆](#Questions)**
 ---
 #### QA26
-### ✍Write a function for insertionSort.
+### QA26. Write a function for insertionSort.
 ```js
 /**
  * @param {Array}
@@ -629,7 +629,7 @@ console.log('Sorted Array: ', resultArray);
 **[⬆](#Questions)**
 ---
 #### QA27
-### ✍Write a function for selectionSort.
+### QA27. Write a function for selectionSort.
 ```js
 /**
  * @param {Array}
@@ -671,7 +671,7 @@ console.log('Sorted Array: ', resultArray);
 **[⬆](#Questions)**
 ---
 #### QA28
-### ✍Write a function for quickSort.
+### QA28. Write a function for quickSort.
 ```js
 /**
  * @param {Array}
@@ -711,7 +711,7 @@ console.log('Sorted Array: ', resultArray);
 **[⬆](#Questions)**
 ---
 #### QB1
-### ✍Given a string, reverse each word in the sentence. Example ""emocleW ot aidnI". Return as "Welcome to India".
+### QB1. Given a string, reverse each word in the sentence. Example ""emocleW ot aidnI". Return as "Welcome to India".
 ```js
 let str = "emocleW ot aidnI";
 
@@ -727,7 +727,7 @@ console.log(result.join(' ')); // "Welcome to India"
 **[⬆](#Questions)**
 ---
 #### QB2
-### ✍Given two strings, return true if they are anagrams of one another. 
+### QB2. Given two strings, return true if they are anagrams of one another. 
 ```js
 let strA = "monk";
 let strB = "kmon";
@@ -746,7 +746,7 @@ console.log(isAnagram(strA, strB)); // true
 **[⬆](#Questions)**
 ---
 #### QB3
-### ✍Find a maximum consecutive repeating char in a given string.
+### QB3. Find a maximum consecutive repeating char in a given string.
 ```js
 /* Find occurance of each letter */
 let str = "emocleW ot aidnI";
@@ -788,22 +788,22 @@ console.log(result);
 **[⬆](#Questions)**
 ---
 #### QB4
-### ✍Remove duplicate characters from a string
+### QB4. Remove duplicate characters from a string
 
 **[⬆](#Questions)**
 ---
 #### QB5
-### ✍String reverse without reversing of individual words (using inbuilt function, not using inbuilt function)
+### QB5. String reverse without reversing of individual words (using inbuilt function, not using inbuilt function)
 
 **[⬆](#Questions)**
 ---
 #### QB6
-### ✍Check anagram
+### QB6. Check anagram
 
 **[⬆](#Questions)**
 ---
 #### QB7
-### ✍Check palindrome (using inbuilt function, not using inbuilt function).
+### QB7. Check palindrome (using inbuilt function, not using inbuilt function).
 ```js
 /**
  * @param {String}
@@ -836,27 +836,27 @@ checkPalindrome('"7,10,7,8,9"'); // "7,10,7,8,9" is not a Palindrome
 **[⬆](#Questions)**
 ---
 #### QB8
-### ✍Find the longest word from the string using for-of loop
+### QB8. Find the longest word from the string using for-of loop
 
 **[⬆](#Questions)**
 ---
 #### QB9
-### ✍Find vowels and its count in a given string
+### QB9. Find vowels and its count in a given string
 
 **[⬆](#Questions)**
 ---
 #### QB10
-### ✍Find character occurance fro the string
+### QB10. Find character occurance fro the string
 
 **[⬆](#Questions)**
 ---
 #### QB11
-### ✍Check ending of the string with given character/s (using inbuilt function, not using inbuilt function).
+### QB11. Check ending of the string with given character/s (using inbuilt function, not using inbuilt function).
 
 **[⬆](#Questions)**
 ---
 #### QB12
-### ✍Remove duplicate characters of a string.
+### QB12. Remove duplicate characters of a string.
 ```js
 /**
  * @param {String}
@@ -882,12 +882,12 @@ console.log(removeDuplicateChars("enterString")); // entrSig
 **[⬆](#Questions)**
 ---
 #### QC1
-### ✍Check if a given object is empty or not.
+### QC1. Check if a given object is empty or not.
 
 **[⬆](#Questions)**
 ---
 #### QC2
-### ✍Reverse key-values of an Object
+### QC2. Reverse key-values of an Object
 ```
 Input: 
 {
@@ -929,7 +929,7 @@ console.log(reverseObjectValues());
 **[⬆](#Questions)**
 ---
 #### QD1
-### ✍Write a function for factorial program.
+### QD1. Write a function for factorial program.
 ```js
 /**
  * @param {Number}
@@ -950,7 +950,7 @@ console.log(factorial(5)); // 120
 **[⬆](#Questions)**
 ---
 #### QE1
-### ✍Output of the following.
+### QE1. Output of the following.
 ```js
 console.log('one');
 setTimeout(() => console.log('two'));
@@ -965,7 +965,7 @@ console.log('three');0
 **[⬆](#Questions)**
 ---
 #### QF1
-### ✍Function to check if number is prime.
+### QF1. Function to check if number is prime.
 ```js
 /**
  * @param {Number}
@@ -994,7 +994,7 @@ console.log(findPrime(37)); // true
 **[⬆](#Questions)**
 ---
 #### QF2
-### ✍Function to convert decimal to hexadecimal.
+### QF2. Function to convert decimal to hexadecimal.
 ```js
 /**
  * @param {Number}
@@ -1030,7 +1030,7 @@ console.log(convertDecToHex(33)); // 21
 **[⬆](#Questions)**
 ---
 #### QF3
-### ✍Find the sum of the perimeters of a matrix.
+### QF3. Find the sum of the perimeters of a matrix.
 ```js
 /**
  * @param {Number}
@@ -1079,7 +1079,7 @@ console.log('sum of the matrix: ' + sum); // sum of the matrix: 16
 **[⬆](#Questions)**
 ---
 #### QF4
-### ✍Currying with example.
+### QF4. Currying with example.
 ```js
 /**
  * @param {Number}
@@ -1119,7 +1119,7 @@ console.log(result()); // 0
 **[⬆](#Questions)**
 ---
 #### QF5
-### ✍Construct a Pyramid of numbers.
+### QF5. Construct a Pyramid of numbers.
 ```html
 <div id="result"></div>
 ```
@@ -1164,7 +1164,7 @@ document.getElementById('result').innerHTML = text;
 **[⬆](#Questions)**
 ---
 #### QF6
-### ✍Reconstruct an Object (flatten nested child keys onto parent).
+### QF6. Reconstruct an Object (flatten nested child keys onto parent).
 ```js
 /**
  * @param {Array}
